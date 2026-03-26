@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Charata Token - Tokenización de Terrenos en Chaco, Argentina</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f4f4;
+        }
+
+        /* Navegación */
+        nav {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 1rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+        }
+
+        /* Header/Hero */
+        header {
+            margin-top: 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        header .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .creator {
+            background: rgba(255,255,255,0.2);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            display: inline-block;
+            margin-top: 1rem;
+        }
+
+        /* Contenedores */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        section {
+            background: white;
+            margin: 2rem 0;
+            padding: 3rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #667eea;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 0.5rem;
+        }
+
+        h3 {
+            color: #764ba2;
+            font-size: 1.8rem;
+            margin: 2rem 0 1rem 0;
+        }
+
+        h4 {
+            color: #555;
+            font-size: 1.3rem;
+            margin: 1.5rem 0 0.5rem 0;
+        }
+
+        /* Cards */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .card {
+            background: #f9f9f9;
+            padding: 2rem;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .card h4 {
+            color: #667eea;
+            margin-top: 0;
+        }
+
+        /* Lists */
+        ul {
+            margin: 1rem 0;
+            padding-left: 2rem;
+        }
+
+        li {
+            margin: 0.5rem 0;
+        }
+
+        .check-list li {
+            list-style: none;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .check-list li:before {
+            content: "✓";
+            color: #667eea;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        /* Tablas */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            background: white;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #667eea;
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background: #f5f5f5;
+        }
+
+        /* Highlights */
+        .highlight {
+            background: linear-gradient(120deg, #ffeaa7 0%, #ffeaa7 100%);
+            padding: 0.2rem 0.5rem;
+            border-radius: 3px;
+            font-weight: 600;
+        }
+
+        .info-box {
+            background: #e3f2fd;
+            border-left: 4px solid #2196F3;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .warning-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+            border-left: 3px solid #667eea;
+            margin: 2rem 0;
+        }
+
+        .timeline-item {
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .timeline-item:before {
+            content: "";
+            width: 15px;
+            height: 15px;
+            background: #667eea;
+            border-radius: 50%;
+            position: absolute;
+            left: -2.4rem;
+            top: 0.3rem;
+        }
+
+        .timeline-item h4 {
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Stats */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            border-radius: 8px;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Footer */
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+        }
+
+        footer .contact-info {
+            margin: 2rem 0;
+        }
+
+        footer a {
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            header .subtitle {
+                font-size: 1.2rem;
+            }
+            
+            section {
+                padding: 1.5rem;
+            }
+            
+            h2 {
+                font-size: 1.8rem;
+            }
+            
+            nav ul {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Code blocks */
+        code {
+            background: #f4f4f4;
+            padding: 0.2rem 0.5rem;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #e83e8c;
+        }
+
+        pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 1.5rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 1.5rem 0;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            border-radius: 50px;
+            margin: 1rem 0;
+            transition: transform 0.3s, box-shadow 0.3s;
+            font-weight: 600;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .center {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navegación -->
+    <nav>
+        <ul>
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#tokenizacion">¿Qué es Tokenización?</a></li>
+            <li><a href="#inmuebles">Inmuebles</a></li>
+            <li><a href="#internacional">Internacional</a></li>
+            <li><a href="#argentina">Argentina</a></li>
+            <li><a href="#charata">Charata Token</a></li>
+            <li><a href="#metodos">Métodos</a></li>
+            <li><a href="#desarrollo">Desarrollo</a></li>
+            <li><a href="#normativa">Normativa</a></li>
+            <li><a href="#plan">Plan</a></li>
+            <li><a href="#negocio">Modelo</a></li>
+            <li><a href="#creador">Creador</a></li>
+        </ul>
+    </nav>
+
+    <!-- Header -->
+    <header id="inicio">
+        <h1>🏡 CHARATA TOKEN</h1>
+        <p class="subtitle">Proyecto de Tokenización de Terrenos en Chaco, Argentina</p>
+        <p>Democratizando el acceso a la inversión inmobiliaria mediante blockchain</p>
+        <div class="creator">
+            <strong>Creador: Jorge Adrián Pfefer</strong><br>
+            <small>Marzo 2026 - Charata, Chaco, Argentina</small>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <!-- ¿Qué es la Tokenización? -->
+        <section id="tokenizacion">
+            <h2>1. ¿Qué es la Tokenización?</h2>
+            
+            <div class="info-box">
+                <strong>Definición:</strong> La tokenización consiste en representar derechos sobre un activo real (como un inmueble, un campo o un bono) mediante un token digital en una blockchain.
+            </div>
+
+            <h3>Conceptos Clave:</h3>
+            <div class="cards">
+                <div class="card">
+                    <h4>🪙 Token Digital</h4>
+                    <p>Representación digital de un activo o derecho que se crea y gestiona mediante smart contracts (contratos inteligentes) sobre redes blockchain como Ethereum o Polygon.</p>
+                </div>
+                <div class="card">
+                    <h4>⛓️ Blockchain</h4>
+                    <p>Registro distribuido e inmutable que garantiza transparencia, trazabilidad total, descentralización y seguridad criptográfica.</p>
+                </div>
+                <div class="card">
+                    <h4> Smart Contracts</h4>
+                    <p>Contratos auto-ejecutables con términos programados que automatizan transacciones y distribuciones, eliminando intermediarios innecesarios.</p>
+                </div>
+            </div>
+
+            <h3>Ventajas de la Tokenización:</h3>
+            <ul class="check-list">
+                <li><strong>Fraccionamiento:</strong> Divide activos de alto valor en partes accesibles</li>
+                <li><strong>Liquidez:</strong> Facilita la compra-venta en mercados secundarios</li>
+                <li><strong>Accesibilidad:</strong> Democratiza el acceso a inversiones</li>
+                <li><strong>Transparencia:</strong> Registro inmutable en blockchain</li>
+                <li><strong>Eficiencia:</strong> Reduce tiempos y costos de transacción</li>
+                <li><strong>Globalización:</strong> Inversores de cualquier parte del mundo</li>
+            </ul>
+        </section>
+
+        <!-- Tokenización de Inmuebles -->
+        <section id="inmuebles">
+            <h2>2. Tokenización de Inmuebles</h2>
+            
+            <p>Es el proceso de convertir los derechos de propiedad de un inmueble en tokens digitales, que luego se pueden comprar, vender y negociar en plataformas basadas en blockchain.</p>
+
+            <h3>Características:</h3>
+            <div class="cards">
+                <div class="card">
+                    <h4>📊 Cada Token Representa:</h4>
+                    <ul>
+                        <li>Una fracción del valor total del inmueble</li>
+                        <li>Derechos económicos (alquileres, plusvalía)</li>
+                        <li>Derechos de propiedad proporcional</li>
+                        <li>Posibilidad de votación en decisiones</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4>🏢 Tipos de Activos:</h4>
+                    <ul>
+                        <li>Edificios residenciales</li>
+                        <li>Propiedades comerciales</li>
+                        <li>Terrenos urbanos y rurales</li>
+                        <li>Complejos turísticos</li>
+                        <li>Galpones industriales</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>Proceso de Tokenización:</h3>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h4>1. Selección del Inmueble</h4>
+                    <p>Due diligence legal y técnico</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>2. Valoración</h4>
+                    <p>Tasación profesional independiente</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>3. Estructuración Legal</h4>
+                    <p>Creación de SPV (Sociedad de Propósito Especial)</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>4. Desarrollo Tecnológico</h4>
+                    <p>Smart contracts y plataforma</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>5. Aprobación Regulatoria</h4>
+                    <p>Cumplimiento normativo CNV</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>6. Emisión de Tokens</h4>
+                    <p>Oferta primaria a inversores</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>7. Negociación</h4>
+                    <p>Mercado secundario</p>
+                </div>
+            </div>
+
+            <h3>Beneficios para Inversores:</h3>
+            <div class="stats">
+                <div class="stat-box">
+                    <span class="stat-number">💰</span>
+                    <span class="stat-label">Inversión desde $100 USD</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number">📈</span>
+                    <span class="stat-label">Rentabilidad 8-12% anual</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number">🔄</span>
+                    <span class="stat-label">Liquidez inmediata</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number"></span>
+                    <span class="stat-label">Diversificación global</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ejemplos Internacionales -->
+        <section id="internacional">
+            <h2>3. Ejemplos Internacionales</h2>
+            
+            <h3>Casos de Éxito Mundiales:</h3>
+            
+            <div class="cards">
+                <div class="card">
+                    <h4>🏨 St. Regis Aspen Resort - USA</h4>
+                    <p><strong>Activo:</strong> Hotel de lujo en Aspen, Colorado<br>
+                    <strong>Valor:</strong> $18 millones USD<br>
+                    <strong>Tokens:</strong> 18 millones a $1 c/u<br>
+                    <strong>Resultado:</strong> Primera tokenización hotelera exitosa</p>
+                </div>
+                <div class="card">
+                    <h4>🏛️ The Mayfair Hotel - Londres</h4>
+                    <p><strong>Activo:</strong> Hotel histórico<br>
+                    <strong>Valor:</strong> £100 millones GBP<br>
+                    <strong>Tokens:</strong> Equity tokens<br>
+                    <strong>Inversores:</strong> Institucionales y retail globales</p>
+                </div>
+                <div class="card">
+                    <h4>🏢 BrickMark Building - Zurich</h4>
+                    <p><strong>Activo:</strong> Edificio comercial premium<br>
+                    <strong>Tecnología:</strong> Blockchain Ethereum<br>
+                    <strong>Regulación:</strong> Cumplimiento FINMA<br>
+                    <strong>Liquidez:</strong> Trading autorizado</p>
+                </div>
+                <div class="card">
+                    <h4>🏠 RealT - Global</h4>
+                    <p><strong>Modelo:</strong> Properties tokenizadas<br>
+                    <strong>Activos:</strong> Múltiples residencias<br>
+                    <strong>Rentabilidad:</strong> Distribución diaria<br>
+                    <strong>Mínimo:</strong> Desde $50 USD</p>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <h4>📊 Estadísticas Globales 2025:</h4>
+                <ul>
+                    <li><strong>Mercado proyectado:</strong> $16 billones USD para 2030</li>
+                    <li><strong>Crecimiento anual:</strong> 12.4% CAGR</li>
+                    <li><strong>Principales mercados:</strong> USA, Europa, Asia-Pacífico</li>
+                    <li><strong>Sector líder:</strong> Real Estate (40% del total)</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Ejemplos Nacionales -->
+        <section id="argentina">
+            <h2>4. Ejemplos Nacionales - Argentina</h2>
+            
+            <div class="warning-box">
+                <strong>🏆 Argentina lidera las inversiones en proyectos inmobiliarios tokenizados en América Latina</strong>, impulsada por la adopción temprana de tecnología blockchain y un marco regulatorio favorable.
+            </div>
+
+            <h3>Casos Destacados:</h3>
+            
+            <div class="cards">
+                <div class="card">
+                    <h4> Reental - Argentina</h4>
+                    <p><strong>Logro Reciente (Marzo 2026):</strong><br>
+                    • Monto: US$1,36 millones en 48 horas<br>
+                    • Tokens: ERC-20 sobre Ethereum<br>
+                    • Inversores: +200 participantes<br><br>
+                    <strong>Trayectoria:</strong><br>
+                    • Plataforma pionera en LatAm<br>
+                    • Múltiples propiedades<br>
+                    • Rentabilidad: 8-12% anual</p>
+                </div>
+                <div class="card">
+                    <h4>📊 SimpleState</h4>
+                    <p><strong>Enfoque:</strong> Tokenización para fondos<br>
+                    <strong>Modelo:</strong> Cuotas digitales (tokens)<br>
+                    <strong>Tecnología:</strong> Blockchain regulada<br>
+                    <strong>Mercado:</strong> Institucional y retail</p>
+                </div>
+                <div class="card">
+                    <h4>🏡 Propiedades con ZonaProp</h4>
+                    <p><strong>Innovación:</strong> Primera inmobiliaria tradicional<br>
+                    <strong>Educación:</strong> Campañas masivas<br>
+                    <strong>Accesibilidad:</strong> Montos bajos<br>
+                    <strong>Alcance:</strong> Todo el territorio</p>
+                </div>
+            </div>
+
+            <h3>📈 Estadísticas Argentina 2025-2026:</h3>
+            <div class="stats">
+                <div class="stat-box">
+                    <span class="stat-number">65%</span>
+                    <span class="stat-label">Proyección inversiones vía tokens</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number">$50M</span>
+                    <span class="stat-label">Volumen tokenizado USD</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number">#1</span>
+                    <span class="stat-label">Posición en LatAm</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number">340%</span>
+                    <span class="stat-label">Crecimiento interanual</span>
+                </div>
+            </div>
+
+            <h3>Marco Regulatorio Argentino:</h3>
+            <div class="cards">
+                <div class="card">
+                    <h4>📋 RG 1069/2025</h4>
+                    <p>Primer régimen de tokenización de activos reales (RWA). Aplicable a fideicomisos financieros y fondos cerrados. Sandbox regulatorio para testing.</p>
+                </div>
+                <div class="card">
+                    <h4>📋 RG 1081/2025</h4>
+                    <p>Segunda etapa de tokenización. Ampliación de activos tokenizables. Mayor claridad en requisitos. Modernización del mercado.</p>
+                </div>
+                <div class="card">
+                    <h4>📋 RG 1087/2025</h4>
+                    <p>Consolidación del liderazgo argentino. Habilitación de más instrumentos. Digitalización del mercado de capitales.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Proyecto Charata Token -->
+        <section id="charata">
+            <h2>5. Proyecto Charata Token</h2>
+            
+            <h3>📍 Contexto Geográfico - Charata, Chaco</h3>
+            <div class="info-box">
+                <p><strong>Ubicación:</strong> Provincia del Chaco, Argentina - Región chaqueña en pleno desarrollo agropecuario<br>
+                <strong>Conexión:</strong> Estratégica con rutas nacionales<br>
+                <strong>Crecimiento:</strong> Poblacional sostenido</p>
+            </div>
+
+            <h3>🎯 Concepto del Proyecto</h3>
+            <p>Tokenización de un portfolio de terrenos urbanos en Charata, Chaco, permitiendo a inversores locales y globales participar del desarrollo inmobiliario de la región con montos accesibles.</p>
+
+            <h3>📦 Activos a Tokenizar:</h3>
+            
+            <h4>Fase 1 - Terrenos Residenciales:</h4>
+            <table>
+                <tr>
+                    <th>Lote</th>
+                    <th>Ubicación</th>
+                    <th>Superficie</th>
+                    <th>Características</th>
+                    <th>Valor</th>
+                </tr>
+                <tr>
+                    <td>1-10</td>
+                    <td>Barrio Norte</td>
+                    <td>5,000 m² (10×500m²)</td>
+                    <td>Servicios completos</td>
+                    <td>$500,000 USD</td>
+                </tr>
+                <tr>
+                    <td>11-20</td>
+                    <td>Barrio Oeste</td>
+                    <td>6,000 m² (10×600m²)</td>
+                    <td>Zona en expansión</td>
+                    <td>$480,000 USD</td>
+                </tr>
+            </table>
+
+            <h4>Fase 2 - Terreno Comercial:</h4>
+            <table>
+                <tr>
+                    <th>Lote</th>
+                    <th>Ubicación</th>
+                    <th>Superficie</th>
+                    <th>Uso</th>
+                    <th>Valor</th>
+                </tr>
+                <tr>
+                    <td>21</td>
+                    <td>Zona Céntrica</td>
+                    <td>1,200 m²</td>
+                    <td>Comercial/Mixto</td>
+                    <td>$360,000 USD</td>
+                </tr>
+            </table>
+
+            <p><strong>Valor Total del Portfolio: <span class="highlight">$1,340,000 USD</span></strong></p>
+
+            <h3>🪙 Estructura de Tokenización</h3>
+            
+            <div class="cards">
+                <div class="card">
+                    <h4>Especificaciones del Token $CHARA</h4>
+                    <ul>
+                        <li><strong>Blockchain:</strong> Ethereum (ERC-20) o Polygon</li>
+                        <li><strong>Total Supply:</strong> 1,340,000 tokens</li>
+                        <li><strong>Valor por token:</strong> $1.00 USD</li>
+                        <li><strong>Mínimo inversión:</strong> 100 tokens ($100)</li>
+                        <li><strong>Máximo por inversor:</strong> 134,000 tokens (10%)</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4>Derechos del Token Holder</h4>
+                    <ul class="check-list">
+                        <li>Propiedad fraccionada proporcional</li>
+                        <li>Participación en plusvalía</li>
+                        <li>Distribución de ingresos por alquileres</li>
+                        <li>Derecho a voto en decisiones</li>
+                        <li>Transferibilidad en mercado secundario</li>
+                        <li>Redención proporcional del activo</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>📊 Tokenomics:</h3>
+            <div class="info-box">
+                <strong>Distribución Total: 1,340,000 $CHARA</strong><br><br>
+                • Oferta Pública (ICO): 800,000 tokens (59.7%)<br>
+                • Reserva Liquidez: 200,000 tokens (14.9%)<br>
+                • Equipo & Advisors: 150,000 tokens (11.2%)<br>
+                • Desarrollo Platform: 100,000 tokens (7.5%)<br>
+                • Reserva Estratégica: 90,000 tokens (6.7%)
+            </div>
+
+            <h3>📅 Roadmap de Valorización:</h3>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h4>Año 1</h4>
+                    <p>Adquisición de terrenos, regularización dominial, tokenización e ICO, listado en exchanges</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>Año 2-3</h4>
+                    <p>Desarrollo de infraestructura, alquileres temporales, generación de ingresos pasivos</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>Año 4-5</h4>
+                    <p>Plusvalía por desarrollo urbano, venta parcial de activos (30-40%), distribución de ganancias</p>
+                </div>
+            </div>
+
+            <div class="stats">
+                <div class="stat-box">
+                    <span class="stat-number">8-12%</span>
+                    <span class="stat-label">Plusvalía anual estimada</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number">3-5%</span>
+                    <span class="stat-label">Rentabilidad por alquileres</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number">60-85%</span>
+                    <span class="stat-label">ROI proyectado 5 años</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Métodos Disponibles -->
+        <section id="metodos">
+            <h2>6. Métodos Actualmente Disponibles</h2>
+            
+            <h3>Opción A: Plataformas Existentes</h3>
+            
+            <div class="cards">
+                <div class="card">
+                    <h4>🏆 Reental (Argentina)</h4>
+                    <p><strong>Ventajas:</strong></p>
+                    <ul class="check-list">
+                        <li>Ya operando en Argentina</li>
+                        <li>Cumplimiento normativo CNV</li>
+                        <li>Infraestructura probada</li>
+                        <li>Base de inversores establecida</li>
+                    </ul>
+                    <p><strong>Costos:</strong><br>
+                    • Fee de listeo: 3-5%<br>
+                    • Fee de gestión anual: 1-2%<br>
+                    • Fee de transacción: 0.5-1%</p>
+                    <p><strong>Tiempo:</strong> 60-90 días</p>
+                </div>
+                <div class="card">
+                    <h4>📊 SimpleState (LatAm)</h4>
+                    <p><strong>Ventajas:</strong></p>
+                    <ul class="check-list">
+                        <li>Enfoque en Latinoamérica</li>
+                        <li>Tecnología propia</li>
+                        <li>Flexibilidad en estructuración</li>
+                    </ul>
+                    <p><strong>Características:</strong><br>
+                    • Tokenización para desarrolladores<br>
+                    • Fondos de inversión<br>
+                    • Cumplimiento regulatorio</p>
+                </div>
+            </div>
+
+            <h3>Opción B: Desarrollo Propio</h3>
+            
+            <div class="warning-box">
+                <strong>Ventajas:</strong> Control total, menores costos a largo plazo, personalización completa, mayor margen<br>
+                <strong>Desventajas:</strong> Mayor inversión inicial, requiere expertise técnico, tiempo más largo
+            </div>
+
+            <h4>Recursos Necesarios:</h4>
+            <table>
+                <tr>
+                    <th>Equipo</th>
+                    <th>Roles</th>
+                </tr>
+                <tr>
+                    <td><strong>Técnico</strong></td>
+                    <td>Blockchain Developer, Full-stack Developer, UX/UI Designer, DevOps Engineer</td>
+                </tr>
+                <tr>
+                    <td><strong>Legal</strong></td>
+                    <td>Abogado CNV, Contador, Notario</td>
+                </tr>
+                <tr>
+                    <td><strong>Negocios</strong></td>
+                    <td>Project Manager, Marketing, Relaciones Inversores</td>
+                </tr>
+            </table>
+
+            <h4>Costos Estimados Desarrollo Propio:</h4>
+            <table>
+                <tr>
+                    <th>Concepto</th>
+                    <th>Costo USD</th>
+                </tr>
+                <tr>
+                    <td>Desarrollo Smart Contracts</td>
+                    <td>$15,000 - $25,000</td>
+                </tr>
+                <tr>
+                    <td>Auditoría de Seguridad</td>
+                    <td>$10,000 - $20,000</td>
+                </tr>
+                <tr>
+                    <td>Plataforma Web</td>
+                    <td>$20,000 - $35,000</td>
+                </tr>
+                <tr>
+                    <td>Infraestructura (1 año)</td>
+                    <td>$5,000 - $10,000</td>
+                </tr>
+                <tr>
+                    <td>Legal & Compliance</td>
+                    <td>$15,000 - $25,000</td>
+                </tr>
+                <tr>
+                    <td>Marketing & Lanzamiento</td>
+                    <td>$10,000 - $20,000</td>
+                </tr>
+                <tr style="background: #667eea; color: white; font-weight: bold;">
+                    <td>TOTAL</td>
+                    <td>$75,000 - $135,000</td>
+                </tr>
+            </table>
+            <p><strong>Tiempo de Desarrollo:</strong> 4-6 meses</p>
+        </section>
+
+        <!-- Desarrollo desde Cero -->
+        <section id="desarrollo">
+            <h2>7. Alternativa Propia desde Cero</h2>
+            
+            <h3>Guía Paso a Paso - Desarrollo Completo</h3>
+
+            <h4>FASE 1: Estructuración Legal (Mes 1-2)</h4>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h4>Paso 1.1: Creación de SPV</h4>
+                    <p><strong>Tipo:</strong> Sociedad Anónima (S.A.)<br>
+                    <strong>Razón Social:</strong> "Charata Token S.A."<br>
+                    <strong>Capital Social:</strong> $100,000 USD<br>
+                    <strong>Proceso:</strong> IGJ, CUIT, habilitación municipal, CNV</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>Paso 1.2: Adquisición de Terrenos</h4>
+                    <p>Due diligence legal, tasación profesional, escrituración a nombre del SPV, registro de propiedad</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>Paso 1.3: Cumplimiento CNV</h4>
+                    <p>Registro de emisor, prospecto informativo, estados financieros auditados, aprobación regulatoria</p>
+                </div>
+            </div>
+
+            <h4>FASE 2: Desarrollo Tecnológico (Mes 2-4)</h4>
+            
+            <div class="cards">
+                <div class="card">
+                    <h4>Smart Contracts ERC-20</h4>
+                    <p>Desarrollo en Solidity con:</p>
+                    <ul>
+                        <li>Sistema KYC/AML integrado</li>
+                        <li>Distribución de dividendos</li>
+                        <li>Gobernanza y votación</li>
+                        <li>Seguridad ReentrancyGuard</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4>Plataforma Web</h4>
+                    <p><strong>Frontend:</strong> React.js + Web3<br>
+                    <strong>Backend:</strong> Node.js + PostgreSQL<br>
+                    <strong>Features:</strong> Dashboard, KYC online, marketplace</p>
+                </div>
+                <div class="card">
+                    <h4>Auditoría</h4>
+                    <p><strong>Empresas:</strong> CertiK, OpenZeppelin<br>
+                    <strong>Costo:</strong> $10,000-$20,000<br>
+                    <strong>Tiempo:</strong> 2-4 semanas</p>
+                </div>
+            </div>
+
+            <h4>FASE 3: Despliegue y Lanzamiento (Mes 4-5)</h4>
+            <div class="info-box">
+                <strong>Blockchain:</strong> Polygon (recomendado por bajos fees)<br>
+                <strong>Liquidez:</strong> 100,000 CHARA + 100,000 USDC en QuickSwap<br>
+                <strong>ICO:</strong> 800,000 tokens en venta - Private Sale 20% descuento
+            </div>
+
+            <h4>FASE 4: Post-Lanzamiento (Mes 6+)</h4>
+            <ul class="check-list">
+                <li>Marketing intensivo online/offline</li>
+                <li>Construcción de comunidad (Telegram, Discord)</li>
+                <li>Gestión y operación de terrenos</li>
+                <li>Distribución de ingresos trimestral</li>
+                <li>Gobernanza DAO</li>
+            </ul>
+        </section>
+
+        <!-- Marco Normativo -->
+        <section id="normativa">
+            <h2>8. Marco Normativo Argentino</h2>
+            
+            <h3>📋 CNV - Comisión Nacional de Valores</h3>
+            
+            <div class="cards">
+                <div class="card">
+                    <h4>Resolución General 1069/2025</h4>
+                    <p><strong>Primera Etapa:</strong> Tokenización de RWA (Real World Assets)<br><br>
+                    <strong>Alcance:</strong> Fideicomisos financieros y fondos cerrados<br>
+                    <strong>Requisitos:</strong> Registro CNV, prospecto, auditoría, custodio autorizado<br>
+                    <strong>Inversores:</strong> KYC/AML obligatorio</p>
+                </div>
+                <div class="card">
+                    <h4>Resolución General 1081/2025</h4>
+                    <p><strong>Segunda Etapa:</strong> Ampliación de activos<br><br>
+                    • Mayor flexibilidad estructural<br>
+                    • Clarificación técnica<br>
+                    • Sandbox regulatorio</p>
+                </div>
+                <div class="card">
+                    <h4>Resolución General 1087/2025</h4>
+                    <p><strong>Consolidación:</strong> Digitalización del mercado<br><br>
+                    • Más instrumentos habilitados<br>
+                    • Estándares internacionales<br>
+                    • Adaptabilidad tecnológica</p>
+                </div>
+            </div>
+
+            <h3>🛡️ Otros Organismos Reguladores:</h3>
+            
+            <table>
+                <tr>
+                    <th>Organismo</th>
+                    <th>Responsabilidad</th>
+                    <th>Requisitos Clave</th>
+                </tr>
+                <tr>
+                    <td><strong>UIF</strong></td>
+                    <td>Prevención de lavado</td>
+                    <td>KYC/AML, screening listas sancionadas</td>
+                </tr>
+                <tr>
+                    <td><strong>AFIP</strong></td>
+                    <td>Impositivo</td>
+                    <td>Ganancias 25%, IVA, facturazione</td>
+                </tr>
+                <tr>
+                    <td><strong>IGJ</strong></td>
+                    <td>Societario</td>
+                    <td>Constitución S.A., libros, asambleas</td>
+                </tr>
+                <tr>
+                    <td><strong>AAIP</strong></td>
+                    <td>Datos personales</td>
+                    <td>Ley 25.326, consentimiento, seguridad</td>
+                </tr>
+            </table>
+
+            <h3>💰 Resumen de Cumplimiento:</h3>
+            <table>
+                <tr>
+                    <th>Organismo</th>
+                    <th>Costo Estimado</th>
+                    <th>Tiempo</th>
+                </tr>
+                <tr>
+                    <td>CNV</td>
+                    <td>$5,000-10,000</td>
+                    <td>60-90 días</td>
+                </tr>
+                <tr>
+                    <td>UIF</td>
+                    <td>$2,000-5,000</td>
+                    <td>30 días</td>
+                </tr>
+                <tr>
+                    <td>IGJ</td>
+                    <td>$1,000-3,000</td>
+                    <td>30-45 días</td>
+                </tr>
+                <tr>
+                    <td>AFIP</td>
+                    <td>$500-1,000</td>
+                    <td>15 días</td>
+                </tr>
+                <tr style="background: #667eea; color: white; font-weight: bold;">
+                    <td>TOTAL</td>
+                    <td>$8,700-19,500</td>
+                    <td>3-4 meses</td>
+                </tr>
+            </table>
+        </section>
+
+        <!-- Plan de Ejecución -->
+        <section id="plan">
+            <h2>9. Plan de Ejecución</h2>
+            
+            <h3>📅 Cronograma Detallado - 6 Meses</h3>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h4>Mes 1: Fundaciones Legales</h4>
+                    <p>• Constitución de Charata Token S.A.<br>
+                    • Inscripción IGJ y CUIT<br>
+                    • Cuenta bancaria corporativa<br>
+                    • Búsqueda de terrenos<br>
+                    <strong>Inversión:</strong> $5,000 USD</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>Mes 2: Adquisición de Activos</h4>
+                    <p>• Due diligence legal<br>
+                    • Tasación profesional<br>
+                    • Escrituración de 20 lotes (11,200 m²)<br>
+                    • Presentación CNV<br>
+                    <strong>Inversión:</strong> $990,000 USD</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>Mes 3: Desarrollo Smart Contracts</h4>
+                    <p>• Contratación blockchain developer<br>
+                    • Diseño arquitectura ERC-20<br>
+                    • Implementación KYC/AML<br>
+                    • Sistema de dividendos<br>
+                    <strong>Inversión:</strong> $8,000 USD</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>Mes 4: Plataforma Web</h4>
+                    <p>• Frontend React.js<br>
+                    • Dashboard de inversor<br>
+                    • Backend API REST<br>
+                    • Integración wallets<br>
+                    <strong>Inversión:</strong> $12,000 USD</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>Mes 5: Auditoría y Aprobaciones</h4>
+                    <p>• Auditoría seguridad (CertiK)<br>
+                    • Aprobación CNV<br>
+                    • Prospecto informativo<br>
+                    <strong>Inversión:</strong> $20,000 USD</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>Mes 6: Lanzamiento e ICO</h4>
+                    <p>• Deploy en Polygon<br>
+                    • Liquidez en QuickSwap<br>
+                    • Private Sale (20% descuento)<br>
+                    • Public Sale<br>
+                    <strong>Inversión:</strong> $110,000 USD</p>
+                </div>
+            </div>
+
+            <h3>💵 Presupuesto Total:</h3>
+            <table>
+                <tr>
+                    <th>Concepto</th>
+                    <th>Inversión USD</th>
+                </tr>
+                <tr>
+                    <td><strong>Costos Legales</strong></td>
+                    <td>$30,000</td>
+                </tr>
+                <tr>
+                    <td><strong>Adquisición de Activos</strong></td>
+                    <td>$1,000,000</td>
+                </tr>
+                <tr>
+                    <td><strong>Desarrollo Tecnológico</strong></td>
+                    <td>$60,000</td>
+                </tr>
+                <tr>
+                    <td><strong>Infraestructura</strong></td>
+                    <td>$8,000</td>
+                </tr>
+                <tr>
+                    <td><strong>Marketing</strong></td>
+                    <td>$18,000</td>
+                </tr>
+                <tr>
+                    <td><strong>Liquidez Inicial</strong></td>
+                    <td>$100,000</td>
+                </tr>
+                <tr>
+                    <td><strong>Reserva Operativa</strong></td>
+                    <td>$50,000</td>
+                </tr>
+                <tr style="background: #667eea; color: white; font-weight: bold; font-size: 1.2rem;">
+                    <td>TOTAL</td>
+                    <td>$1,266,000</td>
+                </tr>
+            </table>
+
+            <div class="info-box">
+                <strong>Fuentes de Financiamiento:</strong><br>
+                • Capital semilla (founders): $266,000 USD (21%)<br>
+                • Inversores ángeles: $500,000 USD (39.5%)<br>
+                • ICO (público): $500,000 USD (39.5%)
+            </div>
+        </section>
+
+        <!-- Modelo de Negocio -->
+        <section id="negocio">
+            <h2>10. Modelo de Negocio Factible</h2>
+            
+            <h3>💎 Propuesta de Valor</h3>
+            <div class="cards">
+                <div class="card">
+                    <h4>Para Inversores</h4>
+                    <p>"Accedé a la propiedad de terrenos en Charata desde $100 USD. Participá de la plusvalía y generá ingresos pasivos con seguridad blockchain y respaldo legal argentino."</p>
+                </div>
+                <div class="card">
+                    <h4>Para Charata</h4>
+                    <p>"Desarrollo inmobiliario sustentable que atrae inversión global, genera empleo local y valoriza la región con gobernanza participativa."</p>
+                </div>
+            </div>
+
+            <h3>👥 Segmentos de Clientes:</h3>
+            <table>
+                <tr>
+                    <th>Segmento</th>
+                    <th>%</th>
+                    <th>Inversión</th>
+                    <th>Perfil</th>
+                </tr>
+                <tr>
+                    <td>Inversores Minoristas</td>
+                    <td>70%</td>
+                    <td>$100-$5,000</td>
+                    <td>Personas físicas, diversificación</td>
+                </tr>
+                <tr>
+                    <td>Inversores Calificados</td>
+                    <td>20%</td>
+                    <td>$5,000-$50,000</td>
+                    <td>Family offices, HNWI</td>
+                </tr>
+                <tr>
+                    <td>Institucionales</td>
+                    <td>10%</td>
+                    <td>$50,000-$200,000</td>
+                    <td>Fondos, crypto funds</td>
+                </tr>
+            </table>
+
+            <h3>💰 Fuentes de Ingresos:</h3>
+            
+            <div class="cards">
+                <div class="card">
+                    <h4>1. Plusvalía de Terrenos (60%)</h4>
+                    <p><strong>Apreciación:</strong> 8-12% anual<br>
+                    <strong>Venta parcial:</strong> Año 4-5<br>
+                    <strong>Proyección 5 años:</strong> $600,000-$900,000</p>
+                </div>
+                <div class="card">
+                    <h4>2. Alquileres Temporales (25%)</h4>
+                    <p><strong>Uso:</strong> Eventos, ferias, estacionamiento<br>
+                    <strong>Ingreso anual:</strong> $15,000-$25,000<br>
+                    <strong>Proyección 5 años:</strong> $100,000</p>
+                </div>
+                <div class="card">
+                    <h4>3. Fee de Gestión (10%)</h4>
+                    <p><strong>Cobro:</strong> 1% anual sobre AUM<br>
+                    <strong>Año 1:</strong> $9,800<br>
+                    <strong>Año 5:</strong> $15,780</p>
+                </div>
+                <div class="card">
+                    <h4>4. Fee Trading (5%)</h4>
+                    <p><strong>Cobro:</strong> 0.5% volumen DEX<br>
+                    <strong>Proyección 5 años:</strong> $15,000</p>
+                </div>
+            </div>
+
+            <h3>📊 Proyecciones Financieras - 5 Años:</h3>
+            <table>
+                <tr>
+                    <th>Año</th>
+                    <th>Ingresos</th>
+                    <th>Costos</th>
+                    <th>Resultado</th>
+                </tr>
+                <tr>
+                    <td>Año 1</td>
+                    <td>$123,800</td>
+                    <td>$378,000</td>
+                    <td>-$254,200</td>
+                </tr>
+                <tr>
+                    <td>Año 2</td>
+                    <td>$137,580</td>
+                    <td>$95,000</td>
+                    <td>+$42,580</td>
+                </tr>
+                <tr>
+                    <td>Año 3</td>
+                    <td>$152,938</td>
+                    <td>$98,000</td>
+                    <td>+$54,938</td>
+                </tr>
+                <tr>
+                    <td>Año 4</td>
+                    <td>$304,044</td>
+                    <td>$102,000</td>
+                    <td>+$202,044</td>
+                </tr>
+                <tr>
+                    <td>Año 5</td>
+                    <td>$339,348</td>
+                    <td>$106,000</td>
+                    <td>+$233,348</td>
+                </tr>
+                <tr style="background: #667eea; color: white; font-weight: bold;">
+                    <td>TOTAL 5 AÑOS</td>
+                    <td>$1,057,710</td>
+                    <td>$781,000</td>
+                    <td>+$276,710</td>
+                </tr>
+            </table>
+
+            <div class="stats">
+                <div class="stat-box">
+                    <span class="stat-number">48.5%</span>
+                    <span class="stat-label">ROI total 5 años</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number">9.7%</span>
+                    <span class="stat-label">ROI anual promedio</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number">$475K</span>
+                    <span class="stat-label">Total distribuido</span>
+                </div>
+            </div>
+
+            <h3>⚠️ Análisis de Riesgos:</h3>
+            <div class="cards">
+                <div class="card">
+                    <h4>Volatilidad Crypto</h4>
+                    <p><strong>Mitigación:</strong> Token stablecoin-pegged, respaldo 100% activos reales, diversificación blockchain</p>
+                </div>
+                <div class="card">
+                    <h4>Cambios Regulatorios</h4>
+                    <p><strong>Mitigación:</strong> Cumplimiento estricto CNV, asesoramiento legal continuo, flexibilidad estructural</p>
+                </div>
+                <div class="card">
+                    <h4>Caída Mercado Inmobiliario</h4>
+                    <p><strong>Mitigación:</strong> Ubicación estratégica, diversificación, horizonte largo plazo, ingresos por alquileres</p>
+                </div>
+                <div class="card">
+                    <h4>Baja Adopción</h4>
+                    <p><strong>Mitigación:</strong> Marketing educativo, alianzas, incentivos early adopters, soporte excepcional</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Creador -->
+        <section id="creador">
+            <h2>👤 Creador del Proyecto</h2>
+            
+            <div style="text-align: center; padding: 3rem; background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); border-radius: 10px;">
+                <h3 style="color: #667eea; font-size: 2.5rem; margin-bottom: 1rem;">JORGE ADRIÁN PFEFER</h3>
+                <p style="font-size: 1.3rem; color: #764ba2; margin-bottom: 2rem;"><strong>Founder & Project Director</strong></p>
+                
+                <div style="max-width: 800px; margin: 0 auto; text-align: left; background: white; padding: 2rem; border-radius: 8px;">
+                    <h4>Responsabilidades:</h4>
+                    <ul class="check-list">
+                        <li>Visión estratégica del proyecto</li>
+                        <li>Relaciones institucionales</li>
+                        <li>Negociación con propietarios</li>
+                        <li>Dirección del equipo</li>
+                        <li>Representación legal del SPV</li>
+                    </ul>
+
+                    <h4>Sobre el Creador:</h4>
+                    <p>Jorge Adrián Pfefer es un emprendedor y desarrollador con profundo conocimiento del mercado inmobiliario de Charata y la región chaqueña. Su visión innovadora combina el desarrollo territorial sustentable con las tecnologías blockchain más avanzadas, democratizando el acceso a la inversión inmobiliaria y posicionando a Charata como referente de innovación financiera en el interior argentino.</p>
+
+                    <div style="background: #e3f2fd; padding: 1.5rem; border-radius: 8px; margin-top: 1.5rem; border-left: 4px solid #2196F3;">
+                        <strong>Compromiso:</strong><br>
+                        <em>"Mi compromiso es crear valor real para los inversores y para Charata, combinando transparencia, tecnología y desarrollo sustentable. Este proyecto no es solo una oportunidad de inversión, es una forma de construir el futuro de nuestra región."</em>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Conclusiones -->
+        <section>
+            <h2>✅ Conclusiones</h2>
+            
+            <h3>Viabilidad del Proyecto:</h3>
+            <div class="cards">
+                <div class="card">
+                    <h4>✅ Técnicamente Factible</h4>
+                    <p>Tecnología blockchain madura, herramientas accesibles, infraestructura disponible</p>
+                </div>
+                <div class="card">
+                    <h4>✅ Legalmente Viable</h4>
+                    <p>Marco regulatorio claro CNV, precedentes exitosos, estructura reconocida</p>
+                </div>
+                <div class="card">
+                    <h4>✅ Económicamente Rentable</h4>
+                    <p>ROI 9.7% anual, múltiples fuentes de ingreso, costos controlados</p>
+                </div>
+                <div class="card">
+                    <h4>✅ Comercialmente Atractivo</h4>
+                    <p>Demanda insatisfecha, Charata en desarrollo, diferenciación blockchain</p>
+                </div>
+            </div>
+
+            <h3>Factores Críticos de Éxito:</h3>
+            <ul class="check-list">
+                <li><strong>Ejecución Disciplinada:</strong> Cumplimiento de cronograma, control de presupuestos</li>
+                <li><strong>Transparencia Total:</strong> Comunicación constante, reportes auditados, blockchain</li>
+                <li><strong>Marketing Efectivo:</strong> Educación del mercado, construcción de confianza</li>
+                <li><strong>Innovación Continua:</strong> Mejora de plataforma, nuevas funcionalidades</li>
+            </ul>
+
+            <div class="info-box" style="text-align: center; font-size: 1.2rem;">
+                <strong>🏡 Charata Token: Donde la tierra chaqueña se encuentra con el futuro digital</strong>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <h3>Charata Token - Proyecto de Tokenización Inmobiliaria</h3>
+        <p>Democratizando el acceso a la inversión en bienes raíces mediante blockchain</p>
+        
+        <div class="contact-info">
+            <p><strong>Creador:</strong> Jorge Adrián Pfefer</p>
+            <p><strong>Ubicación:</strong> Charata, Chaco, Argentina</p>
+            <p><strong>Fecha:</strong> Marzo 2026</p>
+        </div>
+
+        <div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.2);">
+            <p style="font-size: 0.9rem; opacity: 0.8;">
+                <strong>Descargo de Responsabilidad:</strong> Este documento es informativo y no constituye una oferta de valores. 
+                La oferta de tokens se realizará únicamente bajo el prospecto aprobado por la CNV. 
+                Las proyecciones financieras son estimaciones y no garantizan resultados futuros.
+            </p>
+        </div>
+
+        <p style="margin-top: 2rem; font-size: 1.5rem;">
+            🏡🚀 <strong>Construyamos juntos el futuro de Charata</strong> 🚀🏡
+        </p>
+    </footer>
+
+    <!-- Script para navegación suave -->
+    <script>
+        // Smooth scroll para navegación
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Animación al scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -100px 0px"
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = "1";
+                    entry.target.style.transform = "translateY(0)";
+                }
+            });
+        }, observerOptions);
+
+        // Observar todas las secciones
+        document.querySelectorAll('section').forEach((section, index) => {
+            section.style.opacity = "0";
+            section.style.transform = "translateY(20px)";
+            section.style.transition = `opacity 0.6s ease ${index * 0.1}s, transform 0.6s ease ${index * 0.1}s`;
+            observer.observe(section);
+        });
+    </script>
+
+</body>
+</html>
